@@ -45,6 +45,7 @@ def get_ledger_info(description):
         return "Suspense Account", "Suspense Account"
     else:
         name = description
+        name = re.sub(r'\d{2} [a-zA-Z]{3} \d{4}', '', name).strip()
         for k in ["Card Purchase Refund", "Card Purchase"]: name = re.compile(re.escape(k), re.IGNORECASE).sub('', name).strip()
         if not name: name = "Suspense Account"
         return name.title(), "Sundry Creditors"
